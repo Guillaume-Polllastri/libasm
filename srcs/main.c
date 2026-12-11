@@ -2,11 +2,12 @@
 #include <stdio.h>
 
 size_t  ft_strlen(const char* str);
+char    *ft_strcpy(char *restrict dst, const char *restrict src);
 
 // TEST
 // | "\n\t" | "" | "toto" | "abc\0def"
 
-void    default_test() {
+void    strlen_test() {
     printf("strlen: %zu\n", strlen("\n\t"));
     printf("ft_strlen: %zu\n\n", ft_strlen("\n\t"));
     
@@ -21,12 +22,26 @@ void    default_test() {
 
 }
 
+void    strcpy_test() {
+    char    toto[] = "Hello je m'apelle toto";
+    char    tata[] = "Hello je m'apelle tata";
+    char    tutu[] = "Hello je m'apelle tutu";
+
+    printf("before strcpy: %s\n", toto);
+    strcpy(toto, tata);
+    printf("after strcpy: %s\n", toto);
+    printf("before ft_strcpy: %s\n", tutu);
+    ft_strcpy(tutu, tata);
+    printf("after ft_strcpy: %s\n", tutu);
+
+}
+
 int main(int ac, char **av) {
-    if (ac != 2) {
-        default_test();
+    if (ac != 2)
         return 1;
-    }
-    printf("strlen: %zu\n", strlen(av[1]));
-    printf("ft_strlen: %zu\n", ft_strlen(av[1]));
+    if (!strcmp(av[1], "strlen"))
+        strlen_test();
+    else if (!strcmp(av[1], "strcpy"))
+        strcpy_test();
     return 0;
 }
