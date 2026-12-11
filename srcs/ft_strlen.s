@@ -2,11 +2,10 @@ section .text
     global  ft_strlen
 
 ft_strlen:
-    mov rax, 0
+    mov rax, -1
     count:
-        cmp byte [rdi + rax], 0
-        je return
         inc rax
-        jmp count
+        cmp byte [rdi + rax], 0
+        jne count
     return:
         ret
