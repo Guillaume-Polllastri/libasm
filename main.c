@@ -3,9 +3,10 @@
 
 size_t  ft_strlen(const char* str);
 char    *ft_strcpy(char *restrict dst, const char *restrict src);
+int     ft_strcmp(const char *s1, const char *s2);
 
-// TEST
-// | "\n\t" | "" | "toto" | "abc\0def"
+
+// STRLEN
 
 void    strlen_test() {
     printf("strlen: %zu\n", strlen("\n\t"));
@@ -22,6 +23,8 @@ void    strlen_test() {
 
 }
 
+// STRCPY
+
 void    strcpy_test() {
     char    toto[] = "Hello je m'apelle toto";
     char    tata[] = "Hello je m'apelle tata";
@@ -36,6 +39,35 @@ void    strcpy_test() {
 
 }
 
+// STRCMP
+
+void    compare_strcmp(const char *s1, const char *s2)
+{
+    printf("Comparaison : \"%s\" et \"%s\"\n", s1, s2);
+    printf("strcmp    : %d\n", strcmp(s1, s2));
+    printf("ft_strcmp : %d\n\n", ft_strcmp(s1, s2));
+}
+
+void    strcmp_test(void)
+{
+    compare_strcmp("A", "B");
+    compare_strcmp("B", "A");
+    compare_strcmp("A", "A");
+    compare_strcmp("A", "AB");
+    compare_strcmp("AB", "A");
+    compare_strcmp("", "");
+    compare_strcmp("", "A");
+    compare_strcmp("A", "");
+    compare_strcmp("Hello", "Hello");
+    compare_strcmp("abc", "abd");
+    compare_strcmp("abc", "axc");
+    compare_strcmp("a", "A");
+    compare_strcmp("abc\0def", "abc");
+    compare_strcmp("\xff", "\x01");
+    compare_strcmp("\x01", "\xff");
+    compare_strcmp("\xff", "\xff");
+}
+
 int main(int ac, char **av) {
     if (ac != 2)
         return 1;
@@ -43,5 +75,7 @@ int main(int ac, char **av) {
         strlen_test();
     else if (!strcmp(av[1], "strcpy"))
         strcpy_test();
+    else if (!strcmp(av[1], "strcmp"))
+        strcmp_test();
     return 0;
 }

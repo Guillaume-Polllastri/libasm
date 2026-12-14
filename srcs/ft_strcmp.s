@@ -3,12 +3,12 @@ section .text
 
 ft_strcmp:
     mov rcx, -1
-    mov rax, 0
     count:
         inc rcx
-        mov rax, [rdi + rcx]
-        sub rax, [rsi + rcx]
-        jnz ret
+        movzx rax, byte [rdi + rcx]
+        movzx rdx, byte [rsi + rcx]
+        sub rax, rdx
+        jnz return
         cmp byte [rdi + rcx], 0
         jne count
     return:
